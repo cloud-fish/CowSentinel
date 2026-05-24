@@ -2,6 +2,11 @@
 
 CowSentinel 是奶牛智能监测系统，包含前端页面、Agent 服务、数据库服务、算法服务以及部署示例。
 
+## 相关链接
+
+- CSDN 博客：https://blog.csdn.net/qq_41983702/article/details/161288999
+- B站视频：[农业工程博士用vibe coding做的奶牛AI监控系统](https://www.bilibili.com/video/BV1pZ5M6iEQk/)
+
 ## 模块结构
 
 ```text
