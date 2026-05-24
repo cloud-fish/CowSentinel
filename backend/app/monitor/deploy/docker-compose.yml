@@ -1,0 +1,48 @@
+# CowSentinel Monitor Docker Compose 部署配置
+# 海康 NVR 历史录像查询与下载服务
+#
+# 使用方法:
+#   cd deploy
+#   docker compose up -d
+#   docker compose logs -f monitor
+#   docker compose down
+
+services:
+  # ==================== Monitor 服务 ====================
+  monitor:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: cowsentinel-monitor
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # 持久化下载目录到宿主机
+      - ../downloads:/app/downloads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6005/api/hikvision/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "com.cowsentinel.service=monitor"
+      - "com.cowsentinel.port=6005"
+
+
+# ==================== 网络配置 ====================
+# 使用 network_mode: host 时不需要额外定义网络
+# 如果需要隔离网络，可以移除 network_mode 并启用下面的配置
+# networks:
+#   cowsentinel-network:
+#     name: cowsentinel-network
+#     driver: bridge

@@ -1,0 +1,43 @@
+services:
+  reid-service:
+    container_name: ${REID_SERVICE_NAME:-reid-service}
+    image: ${REID_IMAGE:-musmart/reid-service:latest}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      PYTHONUNBUFFERED: ${PYTHONUNBUFFERED:-1}
+      REID_CONFIG_FILE: ${REID_CONFIG_FILE:-/app/configs/base_config_mycow.yaml}
+      REID_MODEL_PATH: ${REID_MODEL_PATH:-/app/results/my_cow/latest/model_50.pth}
+      REID_DATASET_ROOT: ${REID_DATASET_ROOT:-}
+      USE_GPU: ${USE_GPU:-true}
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-0}
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-compute,utility}
+    ports:
+      - "${REID_HOST_PORT:-6001}:6001"
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${NVIDIA_VISIBLE_DEVICES:-0}"]
+              capabilities: [gpu]
+    volumes:
+      - ../configs:/app/configs:ro
+      - ../results:/app/results
+      - ../cache:/app/cache
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

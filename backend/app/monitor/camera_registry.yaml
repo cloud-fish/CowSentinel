@@ -1,0 +1,102 @@
+cameras:
+  - camera_code: cam-barn-01
+    slot_no: 1
+    barn_id: barn-1
+    barn_name: "1号牛舍"
+    camera_name: "1号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 1
+    track_id: "101"
+    stream_name: barn01_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/102/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam1/index.m3u8
+    playback_supported: true
+    enabled: true
+
+  - camera_code: cam-barn-02
+    slot_no: 2
+    barn_id: barn-2
+    barn_name: "2号牛舍"
+    camera_name: "2号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 2
+    track_id: "201"
+    stream_name: barn02_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/202/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam2/index.m3u8
+    playback_supported: true
+    enabled: true
+
+  - camera_code: cam-barn-03
+    slot_no: 3
+    barn_id: barn-3
+    barn_name: "3号牛舍"
+    camera_name: "3号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 3
+    track_id: "301"
+    stream_name: barn03_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/302/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam3/index.m3u8
+    playback_supported: true
+    enabled: true
+
+  - camera_code: cam-barn-04
+    slot_no: 4
+    barn_id: barn-4
+    barn_name: "4号牛舍"
+    camera_name: "4号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 4
+    track_id: "401"
+    stream_name: barn04_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/402/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam4/index.m3u8
+    playback_supported: true
+    enabled: true
+
+  - camera_code: cam-barn-05
+    slot_no: 5
+    barn_id: barn-5
+    barn_name: "5号牛舍"
+    camera_name: "5号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 5
+    track_id: "501"
+    stream_name: barn05_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/502/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam5/index.m3u8
+    playback_supported: true
+    enabled: true
+
+  - camera_code: cam-barn-06
+    slot_no: 6
+    barn_id: barn-6
+    barn_name: "6号牛舍"
+    camera_name: "6号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 6
+    track_id: "601"
+    stream_name: barn06_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/602/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam6/index.m3u8
+    playback_supported: true
+    enabled: true
+
+  - camera_code: cam-barn-07
+    slot_no: 7
+    barn_id: barn-7
+    barn_name: "7号牛舍"
+    camera_name: "7号牛舍"
+    device_ip: 192.168.1.168
+    channel_no: 7
+    track_id: "701"
+    stream_name: barn07_main
+    rtsp_source_url: rtsp://192.168.1.168/Streaming/Channels/702/
+    public_hls_url: https://cowai.cloud/cowsentinel-live/cam7/index.m3u8
+    playback_supported: true
+    enabled: true
+
+nvr_credentials:
+  username: admin
+  password: Nwafu_102

@@ -1,0 +1,30 @@
+services:
+  database:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: cowsentinel-db
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:${APP_PORT:-6003}/api/cows', timeout=5).read()\"",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    labels:
+      com.cowsentinel.service: database
+      com.cowsentinel.port: "${APP_PORT:-6003}"

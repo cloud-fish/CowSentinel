@@ -1,0 +1,35 @@
+version: "3.8"
+services:
+  c3d-service:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: ${CONTAINER_NAME:-c3d-service}
+    restart: ${RESTART_POLICY:-unless-stopped}
+    ports:
+      - "${C3D_PORT:-6002}:6002"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - USE_GPU=${USE_GPU:-true}
+    volumes:
+      - ../api:/app/api:ro
+      - ../assets:/app/assets:ro
+      - ../lib:/app/lib:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${NVIDIA_VISIBLE_DEVICES:-1}
+              capabilities: [gpu]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6002/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

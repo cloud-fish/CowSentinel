@@ -1,0 +1,46 @@
+services:
+  yolox-detection:
+    container_name: ${YOLOX_SERVICE_NAME:-yolox-detection}
+    image: ${YOLOX_IMAGE:-musmart/yolox-detection:latest}
+    build:
+      context: ../..
+      dockerfile: yolox_service/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DETECTION_HOST: ${DETECTION_HOST:-0.0.0.0}
+      DETECTION_PORT: ${DETECTION_PORT:-6000}
+      DETECTION_DEVICE: ${DETECTION_DEVICE:-cuda:0}
+      DETECTION_CLASSES: ${DETECTION_CLASSES:-Cow}
+      DETECTION_AUTO_LOAD: ${DETECTION_AUTO_LOAD:-false}
+      DETECTION_CONFIG: ${DETECTION_CONFIG:-/app/workdir/YOLOx_latest1/yolox_s_8xb8-300e_coco.py}
+      DETECTION_CHECKPOINT: ${DETECTION_CHECKPOINT:-/app/workdir/YOLOx_latest1/epoch_300.pth}
+      DETECTION_WORK_DIR: ${DETECTION_WORK_DIR:-/app/workdir/YOLOx_latest1}
+      DETECTION_UPLOAD_DIR: ${DETECTION_UPLOAD_DIR:-/app/uploads}
+      DETECTION_JSON_OUT: ${DETECTION_JSON_OUT:-/app/workdir/YOLOx_latest1/detection_results.json}
+      DETECTION_IMAGE_PATH: ${DETECTION_IMAGE_PATH:-/app/workdir/YOLOx_latest1/images.png}
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-0}
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-compute,utility}
+    ports:
+      - "${YOLOX_HOST_PORT:-6000}:6000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${NVIDIA_VISIBLE_DEVICES:-0}"]
+              capabilities: [gpu]
+    volumes:
+      - ../workdir:/app/workdir
+      - ../uploads:/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python3 -c \"import json, urllib.request; print(json.load(urllib.request.urlopen('http://127.0.0.1:6000/health', timeout=3))['success'])\""
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

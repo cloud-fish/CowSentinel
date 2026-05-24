@@ -1,0 +1,28 @@
+# CowSentinel Agent Docker Compose deployment.
+
+services:
+  agent:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: cowsentinel-agent
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ../.env
+    environment:
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6004/api/agent/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "com.cowsentinel.service=agent"
+      - "com.cowsentinel.port=6004"

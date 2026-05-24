@@ -1,0 +1,102 @@
+env:
+  results_dir: './results/my_cow/latest'
+  use_gpu: True
+  data_parallel: True
+  sync_bn: False
+
+lightreid:
+  light_model: False
+  light_feat: False
+  light_search: False
+
+data:
+  sources: ['my_cow']
+  targets: ['my_cow']
+#  ViT
+#  img_size: [224, 224] # height, width
+
+  img_size: [256, 128] # height, width
+  transforms_train: ['randomflip', 'padcrop', 'rea']
+  transforms_test: []
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  sampler: 'pk'
+  p: 12
+  k: 4
+
+model:
+  backbone:
+    name: 'shufflenet_v2_x0_5'
+#   not vision_trans
+    last_stride_one: True
+    pretrained: False
+  pooling:
+    name: 'avgpool'
+  head:
+    name: 'bnhead'
+    classifier:
+      name: 'linear'
+#    middle_dim: 1024
+
+criterion:
+  loss1:
+    display_name: 'classification_loss'
+    criterion:
+      name: 'cross_entropy_label_smooth'
+#      name: 'cross_entropy'
+    inputs:
+# cross_entropy_smoothlabel
+      inputs: 'logits'
+      targets: 'pids'
+# cross_entropy
+#      input: 'logits'
+#      target: 'pids'
+    weight: 0.1
+  loss2:
+#  loss1:
+    display_name: 'triplet_loss'
+    criterion:
+      name: 'tripletloss'
+#      margin: 0.35
+#      margin: 0.30
+#      margin: 0.10
+      margin: 0.35
+      metric: 'euclidean'
+#      metric: 'cosine'
+    inputs:
+      emb: 'feats'
+      label: 'pids'
+    weight: 0.1
+
+optim:
+  optimizer:
+    name: 'adam'
+    lr: 2.5e-4
+    weight_decay: 5.0e-4
+  lr_scheduler:
+
+    name: 'warmup_multistep'
+    milestones: [18]
+    gamma: 0.1
+    warmup_factor: 0.02
+    warmup_epochs: 5
+
+#     name: 'warmup_cosann'
+#     max_epochs: 50
+#     delay_epochs: 18
+#     warmup_factor: 0.01
+#     warmup_epochs: 5
+
+#     name: 'decayed_cosinelr'
+#     max_epochs: 50
+#     delay_epochs: 18
+#     eta_min_lr: 0
+#     warmup_factor: 0.01
+#     warmup_epochs: 0
+  max_epochs: 50
+
+evaluator:
+    name: 'cmc_map_eval'
+#    metric: 'cosine'
+    metric: 'euclidean'
+    mode: 'inter-camera'

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# 下载文件目录（通过 volume 挂载）
+downloads/
+*.mp4
+*.avi
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# 文档和说明
+说明.md
+README.md
+前后端*.md
+
+# 环境配置（使用 deploy/.env）
+.env
+.env.local
+
+# Docker 相关
+deploy/
+Dockerfile
+.dockerignore
+
+# 日志
+*.log

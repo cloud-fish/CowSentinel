@@ -1,0 +1,17 @@
+{
+  "image_path": "/home/v10016/All_Data/User/wyf/wangyunfei/mmdetection/workdir/YOLOx_latest1/images.png",
+  "processingTime": 524,
+  "results": [
+    {
+      "bbox": [
+        223.2960205078125,
+        210.92361450195312,
+        391.11737060546875,
+        371.4998474121094
+      ],
+      "confidence": 84,
+      "label": 0,
+      "class_name": "Cow"
+    }
+  ]
+}
